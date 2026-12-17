@@ -1,0 +1,46 @@
+project:
+  seed: 42
+
+experiment:
+  task: multimodal_siglip
+  dataset_name: fakett
+
+data:
+  num_labels: 2
+  test_size: 0.15
+  text_max_length: 64
+  min_text_len: 3
+
+cv:
+  n_splits: 5
+
+model:
+  model_name: google/siglip-base-patch16-224
+  model_alias: siglip_base_patch16_224
+
+fusion:
+  fusion_hidden_dim: 256
+  dropout: 0.1
+
+datasets:
+  fakett:
+    dataset_jsonl: data/processed/fakett_dataset.jsonl
+    frame_cache_csv: data/processed/fakett_video_frames_8_linux.csv
+  fvc:
+    dataset_jsonl: data/processed/invid_dataset_local.jsonl
+    frame_cache_csv: data/processed/fvc_video_frames_8_linux.csv
+
+search:
+  learning_rate: [1.0e-5, 2.0e-5]
+  batch_size: [4, 8]
+  weight_decay: [0.01]
+  num_train_epochs: [10]
+  gradient_accumulation_steps: [1]
+  early_stopping_patience: [3]
+  warmup_ratio: [0.0]
+  lr_scheduler_type: ["linear"]
+  max_grad_norm: [1.0]
+
+  fusion_hidden_dim: [256]
+  dropout: [0.1, 0.2]
+  freeze_backbone: [false]

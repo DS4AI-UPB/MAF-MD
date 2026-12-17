@@ -1,0 +1,28 @@
+project:
+  name: "thesis-video-misinfo"
+  seed: 42
+
+paths:
+  dataset_jsonl: "../data/processed/fakett_dataset.jsonl"
+  splits_json: "../data/splits/fakett_split.json"
+  output_dir: "../outputs/text_baseline_fakett"
+
+data:
+  text_fields:
+    - caption
+    - ocr_text
+    - asr_text
+  min_text_len: 1
+
+split:
+  train_size: 0.7
+  val_size: 0.15
+  test_size: 0.15
+
+model:
+  max_features: 20000
+  ngram_min: 1
+  ngram_max: 2
+  lowercase: true
+  class_weight: "balanced"
+  max_iter: 1000

@@ -1,0 +1,43 @@
+project:
+  name: "thesis-video-misinfo"
+  seed: 42
+
+experiment:
+  task: "video_only"
+  dataset_name: "fakett"
+
+datasets:
+  fakett:
+    frame_cache_csv: "data/processed/fakett_video_frames_16_linux.csv"
+  fvc:
+    frame_cache_csv: "data/processed/fvc_video_frames_16_linux.csv"
+
+data:
+  test_size: 0.15
+  num_labels: 2
+
+cv:
+  n_splits: 5
+
+model:
+  model_name: "MCG-NJU/videomae-base-finetuned-kinetics"
+  model_alias: "videomae"
+
+lora:
+  enabled: true
+  target_modules:
+    - "query"
+    - "key"
+    - "value"
+    - "dense"
+
+search:
+  learning_rate: [2.0e-5, 5.0e-5]
+  batch_size: [12]
+  weight_decay: [0.01]
+  num_train_epochs: [30]
+  gradient_accumulation_steps: [1]
+  early_stopping_patience: [3]
+  lora_r: [8, 16]
+  lora_alpha: [16, 32]
+  lora_dropout: [0.05]

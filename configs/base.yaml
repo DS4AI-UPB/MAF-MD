@@ -1,0 +1,17 @@
+project:
+  name: "thesis-video-misinfo"
+  seed: 42
+
+paths:
+  dataset_jsonl: "../data/processed/fakett_dataset.jsonl"
+
+data:
+  verify_files: false
+  max_samples: null
+
+runtime:
+  device: "auto"
+  num_workers: 0
+
+debug:
+  print_first_n: 3

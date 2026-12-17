@@ -1,0 +1,41 @@
+project:
+  seed: 42
+
+experiment:
+  task: multimodal_vlm_prompt
+
+data:
+  min_text_len: 3
+
+datasets:
+  fakett:
+    dataset_jsonl: data/processed/fakett_dataset.jsonl
+    frame_cache_csv: data/processed/fakett_video_frames_8_linux.csv
+  fvc:
+    dataset_jsonl: data/processed/invid_dataset_local.jsonl
+    frame_cache_csv: data/processed/fvc_video_frames_8_linux.csv
+
+models:
+  video_llava:
+    model_name: LanguageBind/Video-LLaVA-7B-hf
+    num_frames: 8
+    max_new_tokens: 8
+    use_4bit: true
+
+  llava_next_video:
+    model_name: llava-hf/LLaVA-NeXT-Video-7B-hf
+    num_frames: 8
+    max_new_tokens: 8
+    use_4bit: true
+
+  llava_onevision:
+    model_name: llava-hf/llava-onevision-qwen2-7b-ov-hf
+    num_frames: 8
+    max_new_tokens: 8
+    use_4bit: true
+
+  qwen2_vl:
+    model_name: Qwen/Qwen2-VL-7B-Instruct
+    num_frames: 8
+    max_new_tokens: 8
+    use_4bit: true

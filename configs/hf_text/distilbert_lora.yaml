@@ -1,0 +1,48 @@
+project:
+  name: "thesis-video-misinfo"
+  seed: 42
+
+experiment:
+  task: "text_only"
+  dataset_name: "fakett"
+
+datasets:
+  fakett:
+    dataset_jsonl: "data/processed/fakett_dataset.jsonl"
+  fvc:
+    dataset_jsonl: "data/processed/invid_dataset_local.jsonl"
+
+data:
+  text_fields:
+    - caption
+  min_text_len: 1
+  only_valid_video: true
+  test_size: 0.15
+  max_length: 256
+  num_labels: 2
+
+cv:
+  n_splits: 5
+
+model:
+  model_name: "distilbert-base-uncased"
+  model_alias: "distilbert"
+
+lora:
+  enabled: true
+  target_modules:
+    - "q_lin"
+    - "k_lin"
+    - "v_lin"
+    - "out_lin"
+
+search:
+  learning_rate: [2.0e-5, 5.0e-5]
+  batch_size: [8]
+  weight_decay: [0.0, 0.01]
+  num_train_epochs: [30]
+  gradient_accumulation_steps: [1]
+  early_stopping_patience: [3]
+  lora_r: [8, 16]
+  lora_alpha: [16, 32]
+  lora_dropout: [0.05]
